@@ -1,5 +1,29 @@
 const mysql = require("mysql2");
+const { Sequelize } = require("sequelize");
 
+const sequelize = new Sequelize(
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASSWORD,
+  {
+    host: process.env.DB_HOST,
+    dialect: "mysql",
+  }
+);
+
+// testing the connection
+(async () => {
+  try {
+    await sequelize.authenticate();
+    console.log("Connection to database has been created");
+  } catch (error) {
+    console.log(error);
+  }
+})();
+
+module.exports = sequelize;
+
+/*
 const connection = mysql.createConnection({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -74,5 +98,4 @@ connection.connect((err) => {
     console.log("Payments Table is created");
   });
 });
-
-module.exports = connection;
+*/
